@@ -190,6 +190,7 @@ ${worksWithImages
 
           const robotsTxt = `User-agent: *
 Allow: /
+Disallow: /_pages/
 
 Sitemap: ${siteUrl}/sitemap.xml
 Sitemap: ${siteUrl}/sitemap-pages.xml
@@ -232,6 +233,33 @@ ${works
   .join('\n')}
           </ul>`;
 
+          const fitMetaDescription = (base: string, suffix: string): string => {
+            const clean = base.replace(/\s+/g, ' ').trim();
+            if (clean.length >= 125 && clean.length <= 158) {
+              return clean;
+            }
+            if (clean.length > 158) {
+              const cut = clean.slice(0, 155);
+              return `${cut.slice(0, cut.lastIndexOf(' '))}...`;
+            }
+            const combined = `${clean} ${suffix}`.replace(/\s+/g, ' ').trim();
+            if (combined.length <= 158) {
+              return combined;
+            }
+            const cut = combined.slice(0, 155);
+            return `${cut.slice(0, cut.lastIndexOf(' '))}...`;
+          };
+
+          const buildBreadcrumb = (items: Array<{name: string; path: string}>) => ({
+            '@type': 'BreadcrumbList',
+            itemListElement: items.map((item, idx) => ({
+              '@type': 'ListItem',
+              position: idx + 1,
+              name: item.name,
+              item: `${siteUrl}${item.path}`,
+            })),
+          });
+
           const buildRouteHtml = (route: {
             routePath: string;
             title: string;
@@ -240,6 +268,7 @@ ${works
             bodyHtml: string;
             image?: string;
             imageAlt?: string;
+            jsonLd?: Record<string, unknown>;
           }): string => {
             const canonicalUrl = `${siteUrl}${route.routePath}`;
             const imageUrl = route.image ? `${siteUrl}${route.image}` : defaultImage;
@@ -297,6 +326,13 @@ ${works
               /<meta name="twitter:image:alt" content="[^"]*"\s*\/?>/,
               `<meta name="twitter:image:alt" content="${escapeXml(imageAlt)}" />`
             );
+            if (route.jsonLd) {
+              const jsonLdText = JSON.stringify(route.jsonLd, null, 2).replace(/<\//g, '<\\/');
+              html = html.replace(
+                /<script type="application\/ld\+json">[\s\S]*?<\/script>/,
+                `<script type="application/ld+json">\n${jsonLdText}\n    </script>`
+              );
+            }
             html = html.replace(
               /<div id="root">[\s\S]*?<\/div>/,
               `<div id="root">
@@ -319,20 +355,40 @@ ${works
               routePath: '/about',
               title: 'Who I Am — Gaspard Courrier',
               description:
-                'About Gaspard Courrier, a Paris-based 2D and 3D motion designer with 6 years of broadcast and creative coding experience.',
+                'Learn about Gaspard Courrier, a Paris-based 2D and 3D motion designer with 6 years of broadcast branding, animation, and creative coding experience.',
               heading: '01 Who I Am — Gaspard Courrier',
               bodyHtml: `<section>
           <h2>Visuals and movement to tell stories</h2>
           <p>Hey! I&apos;m Gaspard, a creative motion designer with 6 years of professional experience. I also have a real programming background, equally at home designing, keyframing and coding. Technique always stays in service of the idea: creativity comes first, everything else exists to make it real. Having grown up between France, Australia, Indonesia and Russia, I feel at home in any culture.</p>
           <p>Explore the full <a href="/work">portfolio of 23 works</a>, review my <a href="/skills">skills and tools</a>, follow <a href="/journey">my journey</a>, or return to the <a href="/">homepage</a>.</p>
         </section>`,
+              jsonLd: {
+                '@context': 'https://schema.org',
+                '@graph': [
+                  {
+                    '@type': 'ProfilePage',
+                    name: 'Who I Am — Gaspard Courrier',
+                    url: `${siteUrl}/about`,
+                    mainEntity: {
+                      '@type': 'Person',
+                      name: 'Gaspard Courrier',
+                      jobTitle: 'Motion Designer',
+                      url: `${siteUrl}/`,
+                    },
+                  },
+                  buildBreadcrumb([
+                    {name: 'Home', path: '/'},
+                    {name: 'Who I Am', path: '/about'},
+                  ]),
+                ],
+              },
             },
             {
               file: 'work.html',
               routePath: '/work',
               title: 'My Work — Gaspard Courrier',
               description:
-                'Browse all 23 personal, broadcast, and commercial motion design projects by Gaspard Courrier.',
+                'Browse all 23 personal, broadcast, and commercial motion design projects by Gaspard Courrier, including TV idents, title sequences, and 3D films.',
               heading: '02 My Work — Selected Motion Design Archive',
               bodyHtml: `<section>
           <h2>All 23 Projects</h2>
@@ -340,6 +396,22 @@ ${works
           ${allWorksListHtml}
           <p><a href="/">Back to Home</a> · <a href="/contact">Get in touch</a></p>
         </section>`,
+              jsonLd: {
+                '@context': 'https://schema.org',
+                '@graph': [
+                  {
+                    '@type': 'CollectionPage',
+                    name: 'My Work — Gaspard Courrier',
+                    url: `${siteUrl}/work`,
+                    description:
+                      'Archive of 23 personal, broadcast, and commercial motion design projects by Gaspard Courrier.',
+                  },
+                  buildBreadcrumb([
+                    {name: 'Home', path: '/'},
+                    {name: 'My Work', path: '/work'},
+                  ]),
+                ],
+              },
             },
             {
               file: 'skills.html',
@@ -357,6 +429,20 @@ ${works
           <p>Writing C, Java, JavaScript, and TouchDesigner every day to automate designs and streamline client workflows.</p>
           <p><a href="/work">See the work</a> · <a href="/">Back to Home</a></p>
         </section>`,
+              jsonLd: {
+                '@context': 'https://schema.org',
+                '@graph': [
+                  {
+                    '@type': 'WebPage',
+                    name: 'What I Do — Gaspard Courrier',
+                    url: `${siteUrl}/skills`,
+                  },
+                  buildBreadcrumb([
+                    {name: 'Home', path: '/'},
+                    {name: 'What I Do', path: '/skills'},
+                  ]),
+                ],
+              },
             },
             {
               file: 'journey.html',
@@ -376,57 +462,124 @@ ${works
           <p>Broadcast design internship, work-study master&apos;s, freelance, and permanent contract creating on-air identities for major television networks.</p>
           <p><a href="/next">What&apos;s next</a> · <a href="/contact">Contact</a> · <a href="/">Back to Home</a></p>
         </section>`,
+              jsonLd: {
+                '@context': 'https://schema.org',
+                '@graph': [
+                  {
+                    '@type': 'WebPage',
+                    name: 'My Journey — Gaspard Courrier',
+                    url: `${siteUrl}/journey`,
+                  },
+                  buildBreadcrumb([
+                    {name: 'Home', path: '/'},
+                    {name: 'My Journey', path: '/journey'},
+                  ]),
+                ],
+              },
             },
             {
               file: 'next.html',
               routePath: '/next',
               title: "What's Next — Gaspard Courrier",
               description:
-                'Vision and creative direction focus: building the idea, not just making it move.',
+                'Discover what comes next for Gaspard Courrier: shaping creative concepts, art direction, and motion systems that build the idea—not just move.',
               heading: "05 What's Next — Creative Direction Vision",
               bodyHtml: `<section>
           <h2>Build the idea, not just make it move.</h2>
           <p>I&apos;m after more than design and motion. I want to shape the concept and find the most coherent, fitting answer to a problem—combining creative vision, broadcast craft, and technical fluency.</p>
           <p><a href="/contact">Say hello</a> · <a href="/work">Explore work</a> · <a href="/">Back to Home</a></p>
         </section>`,
+              jsonLd: {
+                '@context': 'https://schema.org',
+                '@graph': [
+                  {
+                    '@type': 'WebPage',
+                    name: "What's Next — Gaspard Courrier",
+                    url: `${siteUrl}/next`,
+                  },
+                  buildBreadcrumb([
+                    {name: 'Home', path: '/'},
+                    {name: "What's Next", path: '/next'},
+                  ]),
+                ],
+              },
             },
             {
               file: 'contact.html',
               routePath: '/contact',
               title: 'Contact — Gaspard Courrier',
               description:
-                'Get in touch with Gaspard Courrier for motion design, broadcast branding, and creative direction opportunities.',
+                'Get in touch with Gaspard Courrier in Paris for motion design, broadcast branding, art direction, and creative coding collaborations worldwide.',
               heading: "06 Contact — Let's Get to Work",
               bodyHtml: `<section>
           <h2>Availability &amp; Links</h2>
           <p>Currently in a full-time contract, but open to opportunities.</p>
           <p>Follow <a href="https://instagram.com/gaspard.courrier" rel="noopener noreferrer">@gaspard.courrier on Instagram</a>, browse <a href="/work">all 23 projects</a>, or return to the <a href="/">homepage</a>.</p>
         </section>`,
+              jsonLd: {
+                '@context': 'https://schema.org',
+                '@graph': [
+                  {
+                    '@type': 'ContactPage',
+                    name: 'Contact — Gaspard Courrier',
+                    url: `${siteUrl}/contact`,
+                  },
+                  buildBreadcrumb([
+                    {name: 'Home', path: '/'},
+                    {name: 'Contact', path: '/contact'},
+                  ]),
+                ],
+              },
             },
           ];
 
-          for (const page of staticPages) {
-            fs.writeFileSync(path.join(distDir, page.file), buildRouteHtml(page), 'utf8');
-          }
+          const pagesOutDir = path.join(distDir, '_pages');
+          const workOutDir = path.join(pagesOutDir, 'work');
+          fs.mkdirSync(workOutDir, {recursive: true});
 
-          const workOutDir = path.join(distDir, 'work');
-          if (!fs.existsSync(workOutDir)) {
-            fs.mkdirSync(workOutDir, {recursive: true});
+          for (const page of staticPages) {
+            fs.writeFileSync(path.join(pagesOutDir, page.file), buildRouteHtml(page), 'utf8');
           }
 
           for (let i = 0; i < works.length; i++) {
             const w = works[i];
             const prev = works[(i - 1 + works.length) % works.length];
             const next = works[(i + 1) % works.length];
+            const metaDescription = fitMetaDescription(
+              w.description || `${w.title} (${w.year}) — ${w.context} motion design project.`,
+              `${w.context}${w.year ? ` (${w.year})` : ''} by Gaspard Courrier. Role: ${w.role}. Explore the full motion design portfolio.`
+            );
             const html = buildRouteHtml({
               routePath: `/work/${w.id}`,
               title: `${w.title} — Gaspard Courrier`,
-              description:
-                w.description ||
-                `${w.title} (${w.year}) — ${w.context} motion design project by Gaspard Courrier.`,
+              description: metaDescription,
               heading: w.title,
               image: w.image,
               imageAlt: `${w.title} — motion design project`,
+              jsonLd: {
+                '@context': 'https://schema.org',
+                '@graph': [
+                  {
+                    '@type': 'CreativeWork',
+                    name: w.title,
+                    description: metaDescription,
+                    url: `${siteUrl}/work/${w.id}`,
+                    image: w.image ? `${siteUrl}${w.image}` : defaultImage,
+                    dateCreated: w.year || undefined,
+                    genre: w.context || 'Motion Design',
+                    creator: {
+                      '@type': 'Person',
+                      name: 'Gaspard Courrier',
+                      url: `${siteUrl}/`,
+                    },
+                  },
+                  buildBreadcrumb([
+                    {name: 'Home', path: '/'},
+                    {name: 'My Work', path: '/work'},
+                    {name: w.title, path: `/work/${w.id}`},
+                  ]),
+                ],
+              },
               bodyHtml: `<article>
           <h2>${escapeXml(w.title)}${w.year ? ` (${escapeXml(w.year)})` : ''}</h2>
           <p>${escapeXml(w.description)}</p>

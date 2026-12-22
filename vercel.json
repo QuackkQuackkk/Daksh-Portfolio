@@ -1,6 +1,6 @@
 {
   "trailingSlash": false,
-  "cleanUrls": true,
+  "cleanUrls": false,
   "headers": [
     {
       "source": "/(.*)",
@@ -17,8 +17,37 @@
     }
   ],
   "rewrites": [
+    { "source": "/about", "destination": "/_pages/about.html" },
+    { "source": "/work", "destination": "/_pages/work.html" },
+    { "source": "/skills", "destination": "/_pages/skills.html" },
+    { "source": "/journey", "destination": "/_pages/journey.html" },
+    { "source": "/next", "destination": "/_pages/next.html" },
+    { "source": "/contact", "destination": "/_pages/contact.html" },
+    { "source": "/work/la-grasse-matinee", "destination": "/_pages/work/la-grasse-matinee.html" },
+    { "source": "/work/ultra-rem", "destination": "/_pages/work/ultra-rem.html" },
+    { "source": "/work/culturebox", "destination": "/_pages/work/culturebox.html" },
+    { "source": "/work/arte-biscuit-ident", "destination": "/_pages/work/arte-biscuit-ident.html" },
+    { "source": "/work/france-tv-elections", "destination": "/_pages/work/france-tv-elections.html" },
+    { "source": "/work/studio-tf1-titles", "destination": "/_pages/work/studio-tf1-titles.html" },
+    { "source": "/work/m6-cinema", "destination": "/_pages/work/m6-cinema.html" },
+    { "source": "/work/merry-christmas", "destination": "/_pages/work/merry-christmas.html" },
+    { "source": "/work/francois-peron", "destination": "/_pages/work/francois-peron.html" },
+    { "source": "/work/tv5-monde-rebrand", "destination": "/_pages/work/tv5-monde-rebrand.html" },
+    { "source": "/work/france-4-christmas", "destination": "/_pages/work/france-4-christmas.html" },
+    { "source": "/work/arte-fall-ident", "destination": "/_pages/work/arte-fall-ident.html" },
+    { "source": "/work/antena-3-news", "destination": "/_pages/work/antena-3-news.html" },
+    { "source": "/work/t18-show-openers", "destination": "/_pages/work/t18-show-openers.html" },
+    { "source": "/work/t18-logo-bumper", "destination": "/_pages/work/t18-logo-bumper.html" },
+    { "source": "/work/t18-1year-jingle", "destination": "/_pages/work/t18-1year-jingle.html" },
+    { "source": "/work/tv5-monde-ad-jingles", "destination": "/_pages/work/tv5-monde-ad-jingles.html" },
+    { "source": "/work/ocs-idents", "destination": "/_pages/work/ocs-idents.html" },
+    { "source": "/work/rtl-cannes-lions", "destination": "/_pages/work/rtl-cannes-lions.html" },
+    { "source": "/work/paris-2024-best-of", "destination": "/_pages/work/paris-2024-best-of.html" },
+    { "source": "/work/paris-cdg-explainer", "destination": "/_pages/work/paris-cdg-explainer.html" },
+    { "source": "/work/gedeon-newsletters", "destination": "/_pages/work/gedeon-newsletters.html" },
+    { "source": "/work/babytv-ident", "destination": "/_pages/work/babytv-ident.html" },
     {
-      "source": "/((?!sitemap.*\\.xml|robots\\.txt|assets/|src/assets/).*)",
+      "source": "/((?!sitemap.*\\.xml$|robots\\.txt$|assets/|src/assets/|_pages/).*)",
       "destination": "/index.html"
     }
   ]
