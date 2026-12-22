@@ -35,11 +35,57 @@ function loadInitialContent(): PortfolioContent {
   }
 }
 
+function resolveInitialRoute(
+  pathname: string,
+  works: PortfolioContent['works']
+): {
+  activeTile: TileId | null;
+  workOpen: boolean;
+  workInitialIndex: number;
+  workInitialId: string | null;
+} {
+  const normalized = pathname.replace(/\/+$/, '') || '/';
+  switch (normalized) {
+    case '/about':
+      return { activeTile: 0, workOpen: false, workInitialIndex: 0, workInitialId: null };
+    case '/work':
+      return { activeTile: null, workOpen: true, workInitialIndex: 0, workInitialId: null };
+    case '/skills':
+      return { activeTile: 2, workOpen: false, workInitialIndex: 0, workInitialId: null };
+    case '/journey':
+      return { activeTile: 3, workOpen: false, workInitialIndex: 0, workInitialId: null };
+    case '/next':
+      return { activeTile: 4, workOpen: false, workInitialIndex: 0, workInitialId: null };
+    case '/contact':
+      return { activeTile: 5, workOpen: false, workInitialIndex: 0, workInitialId: null };
+    default: {
+      if (normalized.startsWith('/work/')) {
+        const slug = decodeURIComponent(normalized.slice('/work/'.length));
+        const exists = works.some((w) => w.id === slug);
+        return {
+          activeTile: null,
+          workOpen: true,
+          workInitialIndex: 0,
+          workInitialId: exists ? slug : null,
+        };
+      }
+      return { activeTile: null, workOpen: false, workInitialIndex: 0, workInitialId: null };
+    }
+  }
+}
+
 export default function App() {
   const [content, setContent] = useState<PortfolioContent>(loadInitialContent);
-  const [activeTile, setActiveTile] = useState<TileId | null>(null);
-  const [workOpen, setWorkOpen] = useState(false);
-  const [workInitialIndex, setWorkInitialIndex] = useState(0);
+  const [initialRoute] = useState(() =>
+    resolveInitialRoute(
+      typeof window !== 'undefined' ? window.location.pathname : '/',
+      content.works
+    )
+  );
+  const [activeTile, setActiveTile] = useState<TileId | null>(initialRoute.activeTile);
+  const [workOpen, setWorkOpen] = useState(initialRoute.workOpen);
+  const [workInitialIndex, setWorkInitialIndex] = useState(initialRoute.workInitialIndex);
+  const [workInitialId, setWorkInitialId] = useState<string | null>(initialRoute.workInitialId);
   const [emailOpen, setEmailOpen] = useState(false);
   const [legalOpen, setLegalOpen] = useState(false);
   const [editorOpen, setEditorOpen] = useState(false);
@@ -96,6 +142,7 @@ export default function App() {
       if (e.key >= '1' && e.key <= '6') {
         const idx = (Number(e.key) - 1) as TileId;
         if (idx === 1) {
+          setWorkInitialId(null);
           setWorkInitialIndex(0);
           setWorkOpen(true);
         } else {
@@ -129,6 +176,7 @@ export default function App() {
         activeTile={activeTile}
         onSelectTile={setActiveTile}
         onOpenWork={(idx = 0) => {
+          setWorkInitialId(null);
           setWorkInitialIndex(idx);
           setWorkOpen(true);
         }}
@@ -162,6 +210,7 @@ export default function App() {
         onFocusTile={(tile) => setActiveTile(tile)}
         onOpenWorkPreview={(idx) => {
           setEditorOpen(false);
+          setWorkInitialId(null);
           setWorkInitialIndex(idx);
           setWorkOpen(true);
         }}
@@ -171,7 +220,11 @@ export default function App() {
         open={workOpen}
         works={content.works}
         initialWorkIndex={workInitialIndex}
-        onClose={() => setWorkOpen(false)}
+        initialWorkId={workInitialId}
+        onClose={() => {
+          setWorkOpen(false);
+          setWorkInitialId(null);
+        }}
         onOpenEditor={() => handleOpenEditor('works')}
       />
 

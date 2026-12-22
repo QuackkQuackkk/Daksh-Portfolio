@@ -2,3 +2,6 @@ User-agent: *
 Allow: /
 
 Sitemap: https://daksh-portfolio.vercel.app/sitemap.xml
+Sitemap: https://daksh-portfolio.vercel.app/sitemap-pages.xml
+Sitemap: https://daksh-portfolio.vercel.app/sitemap-projects.xml
+Sitemap: https://daksh-portfolio.vercel.app/sitemap-images.xml

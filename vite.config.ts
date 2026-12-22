@@ -48,22 +48,143 @@ export default defineConfig(() => {
           const siteUrl = rawUrl.replace(/\/+$/, '');
           const lastmod = new Date().toISOString().slice(0, 10);
 
-          const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
+          const escapeXml = (value: string): string =>
+            value
+              .replace(/&/g, '&amp;')
+              .replace(/</g, '&lt;')
+              .replace(/>/g, '&gt;')
+              .replace(/"/g, '&quot;')
+              .replace(/'/g, '&apos;');
+
+          interface ParsedWork {
+            id: string;
+            title: string;
+            featured: boolean;
+            image?: string;
+          }
+
+          const parseWorksFromSource = (): ParsedWork[] => {
+            const dataPath = path.resolve(__dirname, 'src/data/portfolioData.ts');
+            if (!fs.existsSync(dataPath)) {
+              return [];
+            }
+            const source = fs.readFileSync(dataPath, 'utf8');
+            const marker = 'export const ALL_WORKS';
+            const startIdx = source.indexOf(marker);
+            if (startIdx === -1) {
+              return [];
+            }
+            const arraySection = source.slice(startIdx);
+            const works: ParsedWork[] = [];
+            const entryRegex = /\{\s*id:\s*'([^']+)'[\s\S]*?title:\s*'([^']+)'[\s\S]*?featured:\s*(true|false)([\s\S]*?)\},/g;
+            let match: RegExpExecArray | null;
+            while ((match = entryRegex.exec(arraySection)) !== null) {
+              const [, id, title, featuredStr, rest] = match;
+              const imgMatch = rest.match(/image:\s*'([^']+)'/);
+              works.push({
+                id,
+                title,
+                featured: featuredStr === 'true',
+                image: imgMatch ? imgMatch[1] : undefined,
+              });
+            }
+            return works;
+          };
+
+          const pages = [
+            {path: '/', changefreq: 'weekly', priority: '1.0'},
+            {path: '/about', changefreq: 'monthly', priority: '0.9'},
+            {path: '/work', changefreq: 'weekly', priority: '0.9'},
+            {path: '/skills', changefreq: 'monthly', priority: '0.8'},
+            {path: '/journey', changefreq: 'monthly', priority: '0.8'},
+            {path: '/next', changefreq: 'monthly', priority: '0.7'},
+            {path: '/contact', changefreq: 'monthly', priority: '0.8'},
+          ];
+
+          const works = parseWorksFromSource();
+          const worksWithImages = works.filter((w) => Boolean(w.image));
+
+          const sitemapIndexXml = `<?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <sitemap>
+    <loc>${escapeXml(`${siteUrl}/sitemap-pages.xml`)}</loc>
+    <lastmod>${lastmod}</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>${escapeXml(`${siteUrl}/sitemap-projects.xml`)}</loc>
+    <lastmod>${lastmod}</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>${escapeXml(`${siteUrl}/sitemap-images.xml`)}</loc>
+    <lastmod>${lastmod}</lastmod>
+  </sitemap>
+</sitemapindex>
+`;
+
+          const pagesSitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>${siteUrl}/</loc>
+${pages
+  .map(
+    (page) => `  <url>
+    <loc>${escapeXml(`${siteUrl}${page.path}`)}</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>${page.changefreq}</changefreq>
+    <priority>${page.priority}</priority>
+  </url>`
+  )
+  .join('\n')}
+</urlset>
+`;
+
+          const projectsSitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${works
+  .map((work) => {
+    const priority = work.image ? '0.8' : work.featured ? '0.7' : '0.6';
+    return `  <url>
+    <loc>${escapeXml(`${siteUrl}/work/${work.id}`)}</loc>
     <lastmod>${lastmod}</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
+    <priority>${priority}</priority>
+  </url>`;
+  })
+  .join('\n')}
+</urlset>
+`;
+
+          const imagesSitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+>
+  <url>
+    <loc>${escapeXml(`${siteUrl}/work`)}</loc>
+    <lastmod>${lastmod}</lastmod>
+${worksWithImages
+  .map(
+    (work) => `    <image:image>
+      <image:loc>${escapeXml(`${siteUrl}${work.image}`)}</image:loc>
+      <image:title>${escapeXml(work.title)}</image:title>
+    </image:image>`
+  )
+  .join('\n')}
   </url>
 </urlset>
 `;
+
           const robotsTxt = `User-agent: *
 Allow: /
 
 Sitemap: ${siteUrl}/sitemap.xml
+Sitemap: ${siteUrl}/sitemap-pages.xml
+Sitemap: ${siteUrl}/sitemap-projects.xml
+Sitemap: ${siteUrl}/sitemap-images.xml
 `;
-          fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemapXml, 'utf8');
+
+          fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemapIndexXml, 'utf8');
+          fs.writeFileSync(path.join(distDir, 'sitemap-pages.xml'), pagesSitemapXml, 'utf8');
+          fs.writeFileSync(path.join(distDir, 'sitemap-projects.xml'), projectsSitemapXml, 'utf8');
+          fs.writeFileSync(path.join(distDir, 'sitemap-images.xml'), imagesSitemapXml, 'utf8');
           fs.writeFileSync(path.join(distDir, 'robots.txt'), robotsTxt, 'utf8');
         },
       },

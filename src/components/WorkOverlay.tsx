@@ -18,6 +18,7 @@ interface WorkOverlayProps {
   open: boolean;
   works: WorkItem[];
   initialWorkIndex?: number;
+  initialWorkId?: string | null;
   onClose: () => void;
   onOpenEditor?: () => void;
 }
@@ -213,6 +214,7 @@ export const WorkOverlay: React.FC<WorkOverlayProps> = ({
   open,
   works,
   initialWorkIndex = 0,
+  initialWorkId = null,
   onClose,
   onOpenEditor,
 }) => {
@@ -226,13 +228,31 @@ export const WorkOverlay: React.FC<WorkOverlayProps> = ({
 
   useEffect(() => {
     if (open) {
-      setSlideSource('featured');
-      setSlideIndex(initialWorkIndex % Math.max(1, featuredWorks.length));
+      if (initialWorkId) {
+        const featuredIdx = featuredWorks.findIndex((w) => w.id === initialWorkId);
+        if (featuredIdx >= 0) {
+          setSlideSource('featured');
+          setSlideIndex(featuredIdx);
+        } else {
+          const allIdx = works.findIndex((w) => w.id === initialWorkId);
+          if (allIdx >= 0) {
+            setCategory('all');
+            setSlideSource('filtered');
+            setSlideIndex(allIdx);
+          } else {
+            setSlideSource('featured');
+            setSlideIndex(initialWorkIndex % Math.max(1, featuredWorks.length));
+          }
+        }
+      } else {
+        setSlideSource('featured');
+        setSlideIndex(initialWorkIndex % Math.max(1, featuredWorks.length));
+      }
       setMode('carousel');
       setElapsed(0);
       setPlaying(true);
     }
-  }, [open, initialWorkIndex, featuredWorks.length]);
+  }, [open, initialWorkIndex, initialWorkId, featuredWorks, works]);
 
   const filteredWorks = useMemo(() => filterWorks(works, category), [works, category]);
   const slideList = slideSource === 'featured' ? featuredWorks : filteredWorks;

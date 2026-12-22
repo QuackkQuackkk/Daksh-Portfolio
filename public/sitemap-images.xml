@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+>
+  <url>
+    <loc>https://daksh-portfolio.vercel.app/work</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image>
+      <image:loc>https://daksh-portfolio.vercel.app/src/assets/images/work_grasse_matinee_1797875837276.jpg</image:loc>
+      <image:title>LA GRASSE MATINÉE</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://daksh-portfolio.vercel.app/src/assets/images/work_ultra_rem_1797875837781.jpg</image:loc>
+      <image:title>ULTRA REM</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://daksh-portfolio.vercel.app/src/assets/images/work_culturebox_1797875837781.jpg</image:loc>
+      <image:title>CULTUREBOX</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://daksh-portfolio.vercel.app/src/assets/images/work_arte_biscuit_1797875837545.jpg</image:loc>
+      <image:title>ARTE — BISCUIT IDENT</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://daksh-portfolio.vercel.app/src/assets/images/work_france_elections_1797875838520.jpg</image:loc>
+      <image:title>FRANCE TV — ELECTIONS</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://daksh-portfolio.vercel.app/src/assets/images/work_studio_tf1_1797875839038.jpg</image:loc>
+      <image:title>STUDIO TF1 — TITLES</image:title>
+    </image:image>
+  </url>
+</urlset>
