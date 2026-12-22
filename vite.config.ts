@@ -186,6 +186,16 @@ Sitemap: ${siteUrl}/sitemap-images.xml
           fs.writeFileSync(path.join(distDir, 'sitemap-projects.xml'), projectsSitemapXml, 'utf8');
           fs.writeFileSync(path.join(distDir, 'sitemap-images.xml'), imagesSitemapXml, 'utf8');
           fs.writeFileSync(path.join(distDir, 'robots.txt'), robotsTxt, 'utf8');
+
+          const distHtmlPath = path.join(distDir, 'index.html');
+          if (fs.existsSync(distHtmlPath) && siteUrl !== 'https://daksh-portfolio.vercel.app') {
+            const html = fs.readFileSync(distHtmlPath, 'utf8');
+            fs.writeFileSync(
+              distHtmlPath,
+              html.replaceAll('https://daksh-portfolio.vercel.app', siteUrl),
+              'utf8'
+            );
+          }
         },
       },
     ],

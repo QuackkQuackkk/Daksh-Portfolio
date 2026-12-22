@@ -76,12 +76,29 @@ export const PortfolioGrid: React.FC<PortfolioGridProps> = ({
   const tracks = getGridTracks(activeTile);
   const { palette, tileHeaders } = content;
 
+  const TILE_PATHS: Record<TileId, string> = {
+    0: '/about',
+    1: '/work',
+    2: '/skills',
+    3: '/journey',
+    4: '/next',
+    5: '/contact',
+  };
+
   const toggleTile = (id: TileId) => {
     if (id === 1) {
       onOpenWork(safeWorkIdx);
       return;
     }
     onSelectTile(activeTile === id ? null : id);
+  };
+
+  const handleTileLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, id: TileId) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+      return;
+    }
+    e.preventDefault();
+    toggleTile(id);
   };
 
   const renderHeaderBadge = (id: TileId, label: string, isExpanded: boolean) => {
@@ -172,10 +189,9 @@ export const PortfolioGrid: React.FC<PortfolioGridProps> = ({
         />
 
         {!tile0Open ? (
-          <button
-            type="button"
-            onClick={() => toggleTile(0)}
-            aria-expanded={false}
+          <a
+            href={TILE_PATHS[0]}
+            onClick={(e) => handleTileLinkClick(e, 0)}
             aria-label={`Open ${tileHeaders[0].num} ${tileHeaders[0].titleLines.join(' ')}`}
             className="group relative z-10 flex h-full w-full flex-col justify-between p-4 md:p-5 text-left"
           >
@@ -210,7 +226,7 @@ export const PortfolioGrid: React.FC<PortfolioGridProps> = ({
                 />
               </div>
             )}
-          </button>
+          </a>
         ) : (
           <div className="relative z-10 flex h-full w-full flex-col justify-between overflow-y-auto gc-scroll p-6 md:pl-36 md:pr-16 md:py-10 lg:pl-48 lg:pr-20 lg:py-12 gc-content-enter">
             <div className="absolute right-5 top-5 z-20 flex items-center gap-2">
@@ -314,9 +330,9 @@ export const PortfolioGrid: React.FC<PortfolioGridProps> = ({
           }}
         />
 
-        <button
-          type="button"
-          onClick={() => toggleTile(1)}
+        <a
+          href={TILE_PATHS[1]}
+          onClick={(e) => handleTileLinkClick(e, 1)}
           aria-label={`Open ${tileHeaders[1].num} ${tileHeaders[1].titleLines.join(' ')} gallery`}
           className="group relative z-10 flex h-full w-full flex-col justify-between p-4 md:p-5 text-left"
         >
@@ -337,7 +353,7 @@ export const PortfolioGrid: React.FC<PortfolioGridProps> = ({
               className="h-5 w-5 shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
             />
           </div>
-        </button>
+        </a>
 
         <TileCornerBracket />
       </section>
@@ -368,10 +384,9 @@ export const PortfolioGrid: React.FC<PortfolioGridProps> = ({
         />
 
         {!tile2Open ? (
-          <button
-            type="button"
-            onClick={() => toggleTile(2)}
-            aria-expanded={false}
+          <a
+            href={TILE_PATHS[2]}
+            onClick={(e) => handleTileLinkClick(e, 2)}
             aria-label={`Open ${tileHeaders[2].num} ${tileHeaders[2].titleLines.join(' ')}`}
             className="group relative z-10 flex h-full w-full flex-col justify-between p-4 md:p-5 text-left"
           >
@@ -418,7 +433,7 @@ export const PortfolioGrid: React.FC<PortfolioGridProps> = ({
                 ))}
               </div>
             )}
-          </button>
+          </a>
         ) : (
           <div className="relative z-10 flex h-full w-full flex-col justify-between overflow-y-auto gc-scroll p-6 md:pl-32 md:pr-12 md:py-10 lg:pl-44 lg:pr-16 lg:py-12 gc-content-enter">
             <div className="absolute right-5 top-5 z-20 flex items-center gap-2">
@@ -518,10 +533,9 @@ export const PortfolioGrid: React.FC<PortfolioGridProps> = ({
         />
 
         {!tile3Open ? (
-          <button
-            type="button"
-            onClick={() => toggleTile(3)}
-            aria-expanded={false}
+          <a
+            href={TILE_PATHS[3]}
+            onClick={(e) => handleTileLinkClick(e, 3)}
             aria-label={`Open ${tileHeaders[3].num} ${tileHeaders[3].titleLines.join(' ')}`}
             className="group relative z-10 flex h-full w-full flex-col justify-between p-4 md:p-5 text-left"
           >
@@ -572,7 +586,7 @@ export const PortfolioGrid: React.FC<PortfolioGridProps> = ({
                 </div>
               </div>
             )}
-          </button>
+          </a>
         ) : (
           <div className="relative z-10 flex h-full w-full flex-col justify-between overflow-y-auto gc-scroll p-6 md:pl-36 md:pr-12 md:py-10 lg:pl-48 lg:pr-14 lg:py-12 gc-content-enter">
             <div className="absolute right-5 top-5 z-20 flex items-center gap-2">
@@ -698,10 +712,9 @@ export const PortfolioGrid: React.FC<PortfolioGridProps> = ({
         />
 
         {!tile4Open ? (
-          <button
-            type="button"
-            onClick={() => toggleTile(4)}
-            aria-expanded={false}
+          <a
+            href={TILE_PATHS[4]}
+            onClick={(e) => handleTileLinkClick(e, 4)}
             aria-label={`Open ${tileHeaders[4].num} ${tileHeaders[4].titleLines.join(' ')}`}
             className="group relative z-10 flex h-full w-full flex-col justify-between p-4 md:p-5 text-left"
           >
@@ -734,7 +747,7 @@ export const PortfolioGrid: React.FC<PortfolioGridProps> = ({
                 </span>
               </div>
             )}
-          </button>
+          </a>
         ) : (
           <div className="relative z-10 flex h-full w-full flex-col justify-between overflow-y-auto gc-scroll p-6 md:pl-36 md:pr-12 md:py-10 lg:pl-48 lg:pr-16 lg:py-12 gc-content-enter">
             <div className="absolute right-5 top-5 z-20 flex items-center gap-2">
@@ -821,10 +834,9 @@ export const PortfolioGrid: React.FC<PortfolioGridProps> = ({
         }}
       >
         {!tile5Open ? (
-          <button
-            type="button"
-            onClick={() => toggleTile(5)}
-            aria-expanded={false}
+          <a
+            href={TILE_PATHS[5]}
+            onClick={(e) => handleTileLinkClick(e, 5)}
             aria-label={`Open ${tileHeaders[5].num} ${tileHeaders[5].titleLines.join(' ')}`}
             className="group relative z-10 flex h-full w-full flex-col justify-between p-4 md:p-5 text-left"
           >
@@ -855,7 +867,7 @@ export const PortfolioGrid: React.FC<PortfolioGridProps> = ({
                 <ArrowRightBold className="h-6 w-6 md:h-7 md:w-7" />
               </div>
             )}
-          </button>
+          </a>
         ) : (
           <div className="relative z-10 flex h-full w-full flex-col justify-between overflow-y-auto gc-scroll p-6 md:p-8 lg:p-10 gc-content-enter">
             <div className="absolute right-5 top-5 z-20 flex items-center gap-2">

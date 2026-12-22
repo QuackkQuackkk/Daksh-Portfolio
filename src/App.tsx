@@ -100,7 +100,7 @@ export default function App() {
     }
   }, [content]);
 
-  // Sync page title & dynamic theme variables with edited content
+  // Sync page title, canonical URL, Open Graph URL, & dynamic theme variables
   useEffect(() => {
     document.title = `${content.brand.fullName} - ${content.brand.role}`;
     const root = document.documentElement;
@@ -108,6 +108,17 @@ export default function App() {
     root.style.setProperty('--gc-grey', content.palette.grey);
     root.style.setProperty('--gc-magenta', content.palette.tile5Accent);
   }, [content.brand.fullName, content.brand.role, content.palette]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const currentUrl = `${window.location.origin}${window.location.pathname}`;
+    const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (canonical) canonical.href = currentUrl;
+    const ogUrl = document.querySelector<HTMLMetaElement>('meta[property="og:url"]');
+    if (ogUrl) ogUrl.content = currentUrl;
+    const twitterUrl = document.querySelector<HTMLMetaElement>('meta[name="twitter:url"]');
+    if (twitterUrl) twitterUrl.content = currentUrl;
+  }, [activeTile, workOpen, workInitialId]);
 
   // Global keyboard shortcuts (disabled while typing inside editor inputs)
   useEffect(() => {
