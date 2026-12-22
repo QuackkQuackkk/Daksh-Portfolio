@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+:root {
+  --gc-ink: #0A0A0A;
+  --gc-grey: #A9ACB4;
+  --gc-magenta: #FF1FCB;
+  --gc-blue: #1592FF;
+  --gc-green: #00A63C;
+  --gc-orange: #FF4B12;
+  --gc-paper: #E3E3E3;
+  --gc-paper-light: #F0F0F0;
+  --gc-muted: #1A1A1A;
+  --gc-white: #FAFAFA;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--gc-ink);
+    color: var(--gc-ink);
+    font-family: 'Archivo', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow: hidden;
+  }
+
+  @media (max-width: 900px) {
+    html,
+    body,
+    #root {
+      overflow-x: hidden;
+      overflow-y: auto;
+      height: auto;
+      min-height: 100%;
+    }
+  }
+
+  *:focus-visible {
+    outline: 3px solid var(--gc-ink);
+    outline-offset: 2px;
+  }
+}
+
+.gc-checker {
+  background-color: var(--gc-grey);
+  background-image:
+    linear-gradient(45deg, var(--gc-magenta) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--gc-magenta) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--gc-magenta) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--gc-magenta) 75%);
+  background-size: 40px 40px;
+  background-position: 0 0, 0 20px, 20px -20px, -20px 0;
+}
+
+@keyframes gcTileReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes gcFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gcReelDrift {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.06) translate3d(-1.2%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.gc-tile-enter {
+  animation: gcTileReveal 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.gc-content-enter {
+  animation: gcFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.gc-reel-drift {
+  animation: gcReelDrift 18s ease-in-out infinite;
+}
+
+.gc-grid-transition {
+  transition:
+    grid-template-columns 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+    grid-template-rows 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gc-mono {
+  font-family: 'IBM Plex Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom brutalist scrollbar inside expanded panels and archive modal */
+.gc-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.gc-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.gc-scroll::-webkit-scrollbar-thumb {
+  background: rgba(10, 10, 10, 0.35);
+}
+
+.gc-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(10, 10, 10, 0.65);
+}
+
+@media (pointer: fine) {
+  .gc-has-custom-cursor,
+  .gc-has-custom-cursor button,
+  .gc-has-custom-cursor a {
+    cursor: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gc-tile-enter,
+  .gc-content-enter,
+  .gc-reel-drift {
+    animation: none !important;
+  }
+  .gc-grid-transition {
+    transition: none !important;
+  }
+}
