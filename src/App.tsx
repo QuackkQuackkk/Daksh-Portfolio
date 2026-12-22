@@ -102,7 +102,10 @@ export default function App() {
 
   // Sync page title, canonical URL, Open Graph URL, & dynamic theme variables
   useEffect(() => {
-    document.title = `${content.brand.fullName} - ${content.brand.role}`;
+    document.title =
+      content.brand.fullName === DEFAULT_PORTFOLIO_CONTENT.brand.fullName
+        ? 'Daksh Portfolio'
+        : `${content.brand.fullName} - ${content.brand.role}`;
     const root = document.documentElement;
     root.style.setProperty('--gc-ink', content.palette.ink);
     root.style.setProperty('--gc-grey', content.palette.grey);

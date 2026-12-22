@@ -353,7 +353,7 @@ ${works
             {
               file: 'about.html',
               routePath: '/about',
-              title: 'Who I Am — Gaspard Courrier',
+              title: 'Who I Am — Daksh Portfolio',
               description:
                 'Learn about Gaspard Courrier, a Paris-based 2D and 3D motion designer with 6 years of broadcast branding, animation, and creative coding experience.',
               heading: '01 Who I Am — Gaspard Courrier',
@@ -367,7 +367,7 @@ ${works
                 '@graph': [
                   {
                     '@type': 'ProfilePage',
-                    name: 'Who I Am — Gaspard Courrier',
+                    name: 'Who I Am — Daksh Portfolio',
                     url: `${siteUrl}/about`,
                     mainEntity: {
                       '@type': 'Person',
@@ -386,7 +386,7 @@ ${works
             {
               file: 'work.html',
               routePath: '/work',
-              title: 'My Work — Gaspard Courrier',
+              title: 'My Work — Daksh Portfolio',
               description:
                 'Browse all 23 personal, broadcast, and commercial motion design projects by Gaspard Courrier, including TV idents, title sequences, and 3D films.',
               heading: '02 My Work — Selected Motion Design Archive',
@@ -401,7 +401,7 @@ ${works
                 '@graph': [
                   {
                     '@type': 'CollectionPage',
-                    name: 'My Work — Gaspard Courrier',
+                    name: 'My Work — Daksh Portfolio',
                     url: `${siteUrl}/work`,
                     description:
                       'Archive of 23 personal, broadcast, and commercial motion design projects by Gaspard Courrier.',
@@ -416,7 +416,7 @@ ${works
             {
               file: 'skills.html',
               routePath: '/skills',
-              title: 'What I Do — Gaspard Courrier',
+              title: 'What I Do — Daksh Portfolio',
               description:
                 'Creative thinking, 2D and 3D motion design, and technical fluency in C, Java, JavaScript, After Effects, Cinema 4D, Houdini, and Cavalry.',
               heading: '03 What I Do — Skills & Tools',
@@ -434,7 +434,7 @@ ${works
                 '@graph': [
                   {
                     '@type': 'WebPage',
-                    name: 'What I Do — Gaspard Courrier',
+                    name: 'What I Do — Daksh Portfolio',
                     url: `${siteUrl}/skills`,
                   },
                   buildBreadcrumb([
@@ -447,7 +447,7 @@ ${works
             {
               file: 'journey.html',
               routePath: '/journey',
-              title: 'My Journey — Gaspard Courrier',
+              title: 'My Journey — Daksh Portfolio',
               description:
                 'Career path from programming studies at Epitech and 42, a gap year in New Zealand, LISAA Paris, to broadcast motion design at Gedeon.',
               heading: '04 My Journey — Background & Experience',
@@ -467,7 +467,7 @@ ${works
                 '@graph': [
                   {
                     '@type': 'WebPage',
-                    name: 'My Journey — Gaspard Courrier',
+                    name: 'My Journey — Daksh Portfolio',
                     url: `${siteUrl}/journey`,
                   },
                   buildBreadcrumb([
@@ -480,7 +480,7 @@ ${works
             {
               file: 'next.html',
               routePath: '/next',
-              title: "What's Next — Gaspard Courrier",
+              title: "What's Next — Daksh Portfolio",
               description:
                 'Discover what comes next for Gaspard Courrier: shaping creative concepts, art direction, and motion systems that build the idea—not just move.',
               heading: "05 What's Next — Creative Direction Vision",
@@ -494,7 +494,7 @@ ${works
                 '@graph': [
                   {
                     '@type': 'WebPage',
-                    name: "What's Next — Gaspard Courrier",
+                    name: "What's Next — Daksh Portfolio",
                     url: `${siteUrl}/next`,
                   },
                   buildBreadcrumb([
@@ -507,7 +507,7 @@ ${works
             {
               file: 'contact.html',
               routePath: '/contact',
-              title: 'Contact — Gaspard Courrier',
+              title: 'Contact — Daksh Portfolio',
               description:
                 'Get in touch with Gaspard Courrier in Paris for motion design, broadcast branding, art direction, and creative coding collaborations worldwide.',
               heading: "06 Contact — Let's Get to Work",
@@ -521,7 +521,7 @@ ${works
                 '@graph': [
                   {
                     '@type': 'ContactPage',
-                    name: 'Contact — Gaspard Courrier',
+                    name: 'Contact — Daksh Portfolio',
                     url: `${siteUrl}/contact`,
                   },
                   buildBreadcrumb([
@@ -551,7 +551,7 @@ ${works
             );
             const html = buildRouteHtml({
               routePath: `/work/${w.id}`,
-              title: `${w.title} — Gaspard Courrier`,
+              title: `${w.title} — Daksh Portfolio`,
               description: metaDescription,
               heading: w.title,
               image: w.image,
