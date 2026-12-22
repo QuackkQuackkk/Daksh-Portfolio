@@ -27,6 +27,46 @@ export default defineConfig(() => {
           }
         },
       },
+      {
+        name: 'generate-sitemap',
+        apply: 'build',
+        closeBundle(error?: Error): void {
+          if (error) {
+            return;
+          }
+          const distDir = path.resolve(__dirname, 'dist');
+          if (!fs.existsSync(distDir)) {
+            return;
+          }
+          const rawUrl =
+            process.env.VITE_SITE_URL ||
+            (process.env.VERCEL_PROJECT_PRODUCTION_URL
+              ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+              : '') ||
+            process.env.APP_URL ||
+            'https://daksh-portfolio.vercel.app';
+          const siteUrl = rawUrl.replace(/\/+$/, '');
+          const lastmod = new Date().toISOString().slice(0, 10);
+
+          const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>${siteUrl}/</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>
+`;
+          const robotsTxt = `User-agent: *
+Allow: /
+
+Sitemap: ${siteUrl}/sitemap.xml
+`;
+          fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemapXml, 'utf8');
+          fs.writeFileSync(path.join(distDir, 'robots.txt'), robotsTxt, 'utf8');
+        },
+      },
     ],
     // Pre-bundle pre-installed React hook libraries at boot so lazy discovery
     // with HMR disabled cannot split React across mismatched .vite/deps hashes.
