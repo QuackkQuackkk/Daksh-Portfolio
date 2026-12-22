@@ -4,28 +4,60 @@
   xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
 >
   <url>
-    <loc>https://daksh-portfolio.vercel.app/work</loc>
+    <loc>https://daksh-portfolio.vercel.app/work/la-grasse-matinee</loc>
     <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
     <image:image>
       <image:loc>https://daksh-portfolio.vercel.app/src/assets/images/work_grasse_matinee_1797875837276.jpg</image:loc>
       <image:title>LA GRASSE MATINÉE</image:title>
     </image:image>
+  </url>
+  <url>
+    <loc>https://daksh-portfolio.vercel.app/work/ultra-rem</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
     <image:image>
       <image:loc>https://daksh-portfolio.vercel.app/src/assets/images/work_ultra_rem_1797875837781.jpg</image:loc>
       <image:title>ULTRA REM</image:title>
     </image:image>
+  </url>
+  <url>
+    <loc>https://daksh-portfolio.vercel.app/work/culturebox</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
     <image:image>
       <image:loc>https://daksh-portfolio.vercel.app/src/assets/images/work_culturebox_1797875837781.jpg</image:loc>
       <image:title>CULTUREBOX</image:title>
     </image:image>
+  </url>
+  <url>
+    <loc>https://daksh-portfolio.vercel.app/work/arte-biscuit-ident</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
     <image:image>
       <image:loc>https://daksh-portfolio.vercel.app/src/assets/images/work_arte_biscuit_1797875837545.jpg</image:loc>
       <image:title>ARTE — BISCUIT IDENT</image:title>
     </image:image>
+  </url>
+  <url>
+    <loc>https://daksh-portfolio.vercel.app/work/france-tv-elections</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
     <image:image>
       <image:loc>https://daksh-portfolio.vercel.app/src/assets/images/work_france_elections_1797875838520.jpg</image:loc>
       <image:title>FRANCE TV — ELECTIONS</image:title>
     </image:image>
+  </url>
+  <url>
+    <loc>https://daksh-portfolio.vercel.app/work/studio-tf1-titles</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
     <image:image>
       <image:loc>https://daksh-portfolio.vercel.app/src/assets/images/work_studio_tf1_1797875839038.jpg</image:loc>
       <image:title>STUDIO TF1 — TITLES</image:title>

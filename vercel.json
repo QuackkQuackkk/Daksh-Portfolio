@@ -1,6 +1,6 @@
 {
   "trailingSlash": false,
-  "cleanUrls": false,
+  "cleanUrls": true,
   "headers": [
     {
       "source": "/(.*)",
